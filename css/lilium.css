@@ -469,6 +469,28 @@ html[data-motion="off"] *,html[data-motion="off"] *::after,html[data-motion="off
   }
 }
 
+/* Visitors who prefer less motion always start with a still portrait.
+   Let them opt into the interactive version without scrolling to the footer. */
+.bloom-start {display:none}
+html[data-motion="off"] .bloom-start {
+  position:absolute;display:inline-flex;align-items:center;justify-content:center;gap:.71em;
+  left:0;top:calc(100% - .26rem);min-height:2.6rem;white-space:nowrap;line-height:1.28;
+  font-size:clamp(.84rem,1.05vw,1.04rem);font-weight:550;letter-spacing:.005em;color:var(--accent)
+}
+.bloom-start .icon {width:1.65em;height:1.65em;border:1px solid currentColor;border-radius:100%;padding:.32em;stroke-width:1.8}
+.bloom-start:is(:hover,:focus-visible) .icon {fill:currentColor}
+@media (max-aspect-ratio:1/1),(max-height:610px) and (orientation:landscape) {
+  html[data-motion="off"] .bloom-start {
+    top:auto;bottom:calc(100% + .17rem);left:50%;transform:translateX(-50%);padding:.53em 1.12em;
+    border-radius:4rem;background:#0d1915e8;color:#fff4ea;border:1px solid #fff4;backdrop-filter:blur(11px);
+    min-height:2.47rem;font-size:clamp(.77rem,2.4vw,.88rem)
+  }
+  .bloom-start .icon {padding:.1em;width:1.24em;height:1.24em;border:0}
+}
+@media (max-height:610px) and (orientation:landscape) {
+  html[data-motion="off"] .bloom-start {top:79%;bottom:auto;left:calc(72vw - var(--inner));min-height:2.12rem;font-size:.73rem}
+}
+
 
 .section-heading,.filter-row,.gallery-end,.foot {display:flex;align-items:center;justify-content:space-between;gap:1.6rem}
 .catalog {background:linear-gradient(180deg,var(--night) 0%,var(--forest) 16%)}
