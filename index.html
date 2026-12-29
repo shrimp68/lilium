@@ -20,15 +20,16 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="lilium-180.png">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="preload" href="media/muscadet.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="media/garden-bloom.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="media/bud.webp" as="image" fetchpriority="high">
   <link rel="preload" href="fonts/cormorant-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/cormorant-cyrillic-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 
 
-  <link rel="stylesheet" href="css/lilium.css?v=e6ca91f20f77">
-  <script defer src="js/lilium.js?v=85bdc58fc827"></script>
+  <link rel="stylesheet" href="css/lilium.css?v=98f3a976dc75">
+  <script defer src="js/lilium.js?v=d4daa4ac7cc9"></script>
 </head>
 <body class="arriving">
   <noscript><p class="script-hint">Для просмотра интерактивного атласа включите JavaScript в браузере.</p></noscript>
@@ -83,7 +84,14 @@
       <div class="stage" aria-hidden="true">
         <div class="parallax">
           <div class="scenes">
-            <img class="scene current" data-key="muscadet" width="1672" height="941" src="media/muscadet.webp" alt="" fetchpriority="high">
+            <img class="scene current" data-key="muscadet" width="1672" height="941" src="media/muscadet.webp" alt="">
+            <div class="live-garden">
+              <img class="garden-bed" src="media/garden-bloom.webp" width="1672" height="941" alt="" fetchpriority="high">
+              <div class="bloom-stage">
+                <img class="closed-bud" src="media/bud.webp" width="1350" height="1350" alt="" fetchpriority="high">
+                <span class="bloom-cue"><i></i><span>Наведите на бутон</span></span>
+              </div>
+            </div>
           </div>
         </div>
         <div class="wash"></div>

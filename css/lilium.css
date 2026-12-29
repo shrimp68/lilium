@@ -407,6 +407,60 @@ body.arriving .thumb {animation-delay:calc(.35s + .065s * var(--n))}
 html[data-motion="off"] {scroll-behavior:auto}
 html[data-motion="off"] *,html[data-motion="off"] *::after,html[data-motion="off"] *::before {transition-duration:.001ms!important;transition-delay:0s!important;animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
 
+/* The living flower and the quiet portrait share a camera and light source. */
+.live-garden,.garden-bed,.blossom,.closed-bud {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.live-garden {visibility:hidden;z-index:2;container-type:size}
+.garden-bed {object-position:53% center;max-width:none;user-select:none}
+.bloom-stage {position:absolute;left:calc(72% - min(30vw,51svh));top:calc(49% - min(30vw,51svh));width:min(60vw,102svh);aspect-ratio:1}
+@supports (width:1cqh) {
+  .bloom-stage {--side:min(59.3cqw,100cqh);width:var(--side);left:calc(70.9% - var(--side)/2);top:calc(49.5% - var(--side)/2)}
+}
+.hero:is(.alive,.sprouting) .live-garden {visibility:visible}
+.hero:is(.alive,.sprouting) .scene {visibility:hidden}
+.hero.alive .closed-bud {display:none}
+.hero:is(.alive,.sprouting) .blossom,.closed-bud {transform-origin:47% 25%;transform:scale(1.16);transition:transform 1.28s var(--flow)}
+.hero.alive.inspect .blossom {transform:scale(1);transition-duration:1.07s}
+.hero.alive.inspect .scenes {transform:scale(1.057);transition-duration:1.55s}
+.hero.alive .flower-hit {
+  left:var(--hit-left);top:var(--hit-top);right:auto;width:var(--diameter);height:var(--diameter);
+  clip-path:polygon(24% 7%,40% 4%,58% 24%,64% 38%,91% 38%,91% 55%,64% 57%,61% 70%,43% 68%,30% 46%,22% 25%)
+}
+.hero.alive.inspect .flower-hit {clip-path:ellipse(51% 49% at 50% 49%)}
+.bloom-cue {position:absolute;top:44.5%;left:63%;display:flex;align-items:center;gap:.83em;
+  font:500 clamp(.74rem,.94vw,.96rem)/1.45 var(--body);color:#fff3ec;letter-spacing:.028em;
+  text-shadow:0 1px 5px #0e1711,0 1px 14px #000b;white-space:nowrap;opacity:.94;
+  transition:opacity .55s .87s,transform .74s var(--ease) .85s}
+.bloom-cue i {display:block;position:relative;width:clamp(1.6rem,2.4vw,3rem);height:1px;background:linear-gradient(90deg,#ffdfdcda,#ffdfdc52)}
+.bloom-cue i::before,.bloom-cue i::after {content:"";position:absolute;display:block;top:50%;left:0;translate:-50% -50%;width:6px;height:6px;border-radius:100%}
+.bloom-cue i::before {background:#ffe5d9;box-shadow:0 0 10px 2px #ffc8b685}
+.bloom-cue i::after {width:15px;height:15px;border:1px solid #ffe4dcaa;animation:dewdrop 2.85s ease-out infinite}
+@keyframes dewdrop {0%{scale:.5;opacity:0}28%{opacity:1}to{scale:1.82;opacity:0}}
+.inspect .bloom-cue {opacity:0;transform:translateX(10px);transition:opacity .23s ease,transform .55s var(--ease)}
+.inspect .bloom-cue i::after {animation-play-state:paused}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-motion]) .hero .live-garden {visibility:visible}
+  html:not([data-motion]) .hero .scene {visibility:hidden}
+}
+@media (max-aspect-ratio:3/2) {
+  .bloom-cue {top:48%;left:62%;font-size:clamp(.65rem,1.08vw,.84rem)}
+}
+@media (max-aspect-ratio:1/1) {
+  .live-garden {mask-image:linear-gradient(transparent,black 12%,black 78%,transparent 100%)}
+  .garden-bed {object-position:var(--portrait-anchor,89%) 50%}
+  .bloom-stage {width:min(100vw,57svh);left:calc(50% - min(50vw,28.5svh));top:calc(51% - min(50vw,28.5svh))}
+  @supports (width:1cqh) {
+    .bloom-stage {--side:min(103cqw,96cqh);width:var(--side);left:calc(50% - var(--side)/2);top:calc(52% - var(--side)/2)}
+  }
+  .hero.alive.inspect .scenes {transform:scale(1.044)}
+  .bloom-cue {top:47%;left:65%;gap:.76em;white-space:normal;width:8.2em;font-size:clamp(.73rem,2.94vw,.88rem);line-height:1.45}
+  .bloom-cue i {flex:0 0 1.48em}
+  .hero.alive .flower-hit {clip-path:ellipse(47% 42% at 51% 47%)}
+}
+@media (max-height:480px) and (orientation:landscape) {
+  .bloom-cue {font-size:.64rem;white-space:normal;line-height:1.35;width:8rem}
+  .bloom-cue i {flex:0 0 1.35em}
+}
+
 
 .section-heading,.filter-row,.gallery-end,.foot {display:flex;align-items:center;justify-content:space-between;gap:1.6rem}
 .catalog {background:linear-gradient(180deg,var(--night) 0%,var(--forest) 16%)}
@@ -612,6 +666,21 @@ html[data-motion="off"] *,html[data-motion="off"] *::after,html[data-motion="off
  .tabs {gap:.83rem}
  .tabs button {font-size:.84rem}
 }
+
+/* An animated study opens into the actual photograph. The pointer remains
+   on the original card throughout both halves of the gesture. */
+#peek.folding {visibility:visible;transition:opacity .32s ease .49s,visibility 0s .82s}
+.portrait-bloom {position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:linear-gradient(125deg,transparent 30%,color-mix(in srgb,var(--tint) 48%,transparent)),url(../media/garden-bloom.webp) 79% center / cover}
+.peek-content.left .portrait-bloom {mask-image:linear-gradient(90deg,black 74%,transparent)}
+.peek-content.right .portrait-bloom {mask-image:linear-gradient(270deg,black 74%,transparent)}
+.portrait-bloom .blossom {position:absolute;inset:4% auto auto 50%;translate:-50% 0;width:min(101%,72svh);height:auto;aspect-ratio:1;
+  mask-image:linear-gradient(black 80%,transparent)}
+.peek-content.right .portrait-bloom .blossom {left:54%}
+.peek-content.left .portrait-bloom .blossom {left:46%}
+.detail-media .portrait-bloom {z-index:1}
+.detail-media .portrait-bloom .blossom {inset:50% auto auto 50%;translate:-50% -50%;width:min(100%,45svh,26rem);height:auto;mask-image:none}
+.detail-media .big-photo .ring {z-index:2}
 
 
 @property --tint {syntax:'<color>';inherits:true;initial-value:#62283c}
