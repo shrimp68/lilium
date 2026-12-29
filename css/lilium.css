@@ -411,6 +411,11 @@ html[data-motion="off"] *,html[data-motion="off"] *::after,html[data-motion="off
 .live-garden,.garden-bed,.blossom,.closed-bud {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .live-garden {visibility:hidden;z-index:2;container-type:size}
 .garden-bed {object-position:53% center;max-width:none;user-select:none}
+.petal-fall {position:absolute;inset:0;display:block;overflow:hidden;pointer-events:none;z-index:-1;contain:strict}
+.petal-fall canvas {position:absolute;display:block;left:0;top:0;width:112px;height:112px;pointer-events:none;will-change:transform,opacity}
+.live-garden .petal-fall {z-index:0}
+.live-garden .bloom-stage {z-index:1}
+html[data-motion="off"] .petal-fall {display:none}
 .bloom-stage {position:absolute;left:calc(72% - min(30vw,51svh));top:calc(49% - min(30vw,51svh));width:min(60vw,102svh);aspect-ratio:1}
 @supports (width:1cqh) {
   .bloom-stage {--side:min(59.3cqw,100cqh);width:var(--side);left:calc(70.9% - var(--side)/2);top:calc(49.5% - var(--side)/2)}
@@ -792,8 +797,8 @@ html[data-motion="off"] .bloom-start {
 .filament circle {stroke-width:1.6;filter:drop-shadow(0 1px 3px #301c28)}
 .filament span {position:absolute;top:10%;left:3.85%;font-size:clamp(.85rem,1.05vw,1.12rem);transform:translateY(calc(-100% - .38rem));line-height:1.2;font-weight:560}
 .filament.right span {left:auto;right:3.85%}
-.specimen-art canvas {display:block;width:100%;height:auto;aspect-ratio:1.05;touch-action:pan-y;cursor:grab}
-.specimen-art canvas:active {cursor:grabbing}
+.flower-plate>canvas {display:block;width:100%;height:auto;aspect-ratio:1.05;touch-action:pan-y;cursor:grab}
+.flower-plate>canvas:active {cursor:grabbing}
 .bloom-ui {display:flex;gap:1.2rem;align-items:center;justify-content:center;margin:.9rem auto 0;color:var(--text);font-size:.92rem}
 .bloom-ui button {padding:.6rem 0}
 .bloom-ui button:hover {color:var(--accent)}
