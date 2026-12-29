@@ -141,7 +141,7 @@ h2 {font-size:clamp(3.5rem,5.5vw,7.1rem)}
 .mast-wrap>* {pointer-events:auto}
 #mast::before {content:"";position:absolute;inset:0;z-index:-1;background:rgba(13,23,19,.9);opacity:0;border-bottom:1px solid #ebf8ed1a;transition:opacity .45s}
 #mast.solid .mast-wrap {height:calc(var(--head) * .74)}
-#mast.solid::before {opacity:1;backdrop-filter:blur(20px)}
+#mast.solid::before {opacity:1;background:#0d1713fa}
 #mast.solid {pointer-events:auto}
 .brand {justify-self:start;gap:.55rem;font:500 clamp(2.2rem,2.7vw,3.6rem)/1 var(--serif);letter-spacing:-.045em}
 .brand .icon {color:var(--accent);width:1.15em;height:1.15em;transition:color .55s,transform .7s var(--ease)}
@@ -449,7 +449,7 @@ html[data-motion="off"] *,html[data-motion="off"] *::after,html[data-motion="off
 .card-sub {display:block;margin-top:.58rem;font-size:clamp(.86rem,1.02vw,1rem);font-weight:490;line-height:1.35;color:#e3e7e1}
 .entry-inks {display:none}
 .entry-art {position:absolute;top:1.23rem;left:1.18rem;line-height:1.5;padding:.32rem .75rem;border-radius:2rem;background:#0b1412b3;font-size:.78rem}
-.entry>.save {position:absolute;top:.9rem;right:.9rem;background:#0c1a1563;border:1px solid #fff4;backdrop-filter:blur(16px);width:2.55rem;height:2.55rem}
+.entry>.save {position:absolute;top:.9rem;right:.9rem;background:#0c1a1587;border:1px solid #fff4;width:2.55rem;height:2.55rem}
 .entry>.save .icon {width:1.2rem;height:1.2rem}
 .entry>.save:hover {background:#0d1d16b8}
 .entry>.save[aria-pressed=true] {color:var(--accent);background:#121c18cc}
@@ -500,6 +500,7 @@ html[data-motion="off"] *,html[data-motion="off"] *::after,html[data-motion="off
 .peek-content.painted img {object-position:center 25%}
 .peek-content.painted::after {background:linear-gradient(0deg,#07110ff5 0%,#091712c9 28%,transparent 66%)}
 .peek-title {overflow-wrap:anywhere;hyphens:manual;text-wrap:balance}
+@media(min-width:1151px) { .peek-title {text-wrap:pretty;hyphens:none} }
 .index .entry.reviewing .entry-open {box-shadow:none;background:linear-gradient(to right,#ffffff15,transparent 50%)}
 .index .entry.reviewing .entry-photo {box-shadow:0 0 0 1.5px var(--local)}
 .index .entry.reviewing .card-title {color:var(--local)}
